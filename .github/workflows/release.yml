@@ -1,0 +1,53 @@
+name: Build and publish v0.3.1-alpha
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - '.github/workflows/release.yml'
+      - 'scripts/**'
+      - 'RELEASE-BUILD.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install .NET 6 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      - name: Publish Windows x64
+        run: dotnet publish PhishyScanConsole/PhishyScanConsole.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/win-x64
+
+      - name: Publish Linux x64
+        run: dotnet publish PhishyScanConsole/PhishyScanConsole.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/linux-x64
+
+      - name: Package release assets
+        run: |
+          cp README.md artifacts/win-x64/README.md
+          cp README.md artifacts/linux-x64/README.md
+          cd artifacts/win-x64
+          zip -r ../../PhishyScanConsole-v0.3.1-alpha-win-x64.zip .
+          cd ../linux-x64
+          tar -czf ../../PhishyScanConsole-v0.3.1-alpha-linux-x64.tar.gz .
+
+      - name: Create GitHub Release and upload builds
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.3.1-alpha
+          target_commitish: master
+          name: PhishyScanConsole v0.3.1-alpha
+          prerelease: true
+          generate_release_notes: true
+          files: |
+            PhishyScanConsole-v0.3.1-alpha-win-x64.zip
+            PhishyScanConsole-v0.3.1-alpha-linux-x64.tar.gz
