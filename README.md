@@ -11,7 +11,9 @@ Command-Line Email Scanner for Anti-Phishing Service, PhishyScan.
 * Developed by Michael D. Corbett (mdcorbett.com)
 
 © 2023 - 2026 YottaNext LLC. All Rights Reserved.
+
 Website: https://www.yottanext.com.
+
 Demo: https://www.phishtect.com
 
 
