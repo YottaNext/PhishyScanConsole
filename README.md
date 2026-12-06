@@ -1,7 +1,7 @@
 # PhishyScanConsole
 ![image](https://github.com/YottaNext/PhishyScanConsole/assets/4753368/81c1f897-7f48-41e9-afc9-11402f8b2614)
 
-Command-Line Email Scanner for Anti-Phishing Service, PhishyScan.
+Command-Line Email Scanner for Anti-Phishing Service, PhishTect By YottaNext (formerly PhishyScan).
 
 * API is located on RapidAPI, here: https://rapidapi.com/yottanext-llc-yottanext-llc-default/api/phishyscan2
 * API Pricing: https://rapidapi.com/yottanext-llc-yottanext-llc-default/api/phishyscan2/pricing
